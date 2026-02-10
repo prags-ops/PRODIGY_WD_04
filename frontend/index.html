@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather App</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="dialog">
+    <h2>Live Weather</h2>
+    <p class="subtitle">Check weather of any city</p>
+
+    <div class="inner-box">
+      <input id="city" placeholder="Enter city name" />
+      <button onclick="getWeather()">Get Weather</button>
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    async function getWeather() {
+      const city = document.getElementById("city").value;
+      if (!city) {
+        document.getElementById("result").innerText = "Please enter a city";
+        return;
+      }
+
+      const res = await fetch(`http://localhost:5000/weather/${city}`);
+      const data = await res.json();
+
+      document.getElementById("result").innerText =
+        `🌡️ ${data.city.toUpperCase()} : ${data.temp}°C`;
+    }
+  </script>
+
+</body>
+</html>
